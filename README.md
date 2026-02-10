@@ -10,25 +10,28 @@ Simple C++ examples including: functions, function overloading, and pass-by-refe
 ```cpp
 #include <iostream>
 using namespace std;
-
-int odd(int a,int b){
+ 
+int sum(int a, int b){
    return a+b;
 }
-int odd(int a,int b, int c){
+int sum(int a,int b, int c){
    return a+b+c;
 }
-int updateScore(int &score){
-   return score+=100;
+int UpdateScore(int &score){
+   return score+=150;
 }
 
 int main(){
-   system("cls");
-   cout << odd(5,10) << endl;
-   cout << odd(5,10,15) << endl;
-
-   int myScore=50;
-   cout << updateScore(myScore) << endl;
-   cout << "My score = " << myScore;
+  int A,B,C;
+  cout<<"Enter 3 numbers "<<endl;
+  cin>>A>>B>>C;
+  cout<<"The sum 1 = "<<sum(A,B)<<endl;
+  cout<<"The sum 2 = "<<sum(A,B,C)<<endl;
+  
+  int TheNewScore=50;
+  cout<<"pass by refrence = "<<UpdateScore(TheNewScore);
+  cout<<" \n";
+  cout<<"The new score = "<<TheNewScore<<endl;
 
    return 0;
 }
